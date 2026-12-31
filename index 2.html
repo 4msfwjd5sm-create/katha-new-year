@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <title>Happy New Year, Katha ✨</title>
+  <style>
+    :root { color-scheme: dark; --gold:#f5d69a; --rose:#f18b9c; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; display:grid; place-items:center; overflow-x:hidden;
+      padding:28px 16px; color:#fff8f0; font-family:Georgia, 'Times New Roman', serif;
+      background: radial-gradient(ellipse at 50% 0%, #46304d 0%, #211729 42%, #100d18 78%);
+    }
+    .sky { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    .star { position:absolute; width:3px; height:3px; border-radius:50%; background:#ffe7bd; opacity:.75; box-shadow:0 0 12px 3px #f7c9a455; animation:twinkle 3s ease-in-out infinite alternate; }
+    .star:nth-child(1){left:12%;top:17%}.star:nth-child(2){left:82%;top:13%;animation-delay:1s}.star:nth-child(3){left:71%;top:39%;animation-delay:2s}.star:nth-child(4){left:23%;top:72%;animation-delay:.5s}.star:nth-child(5){left:91%;top:78%;animation-delay:1.5s}.star:nth-child(6){left:48%;top:9%;animation-delay:2.3s}
+    @keyframes twinkle { from{opacity:.2;transform:scale(.7)} to{opacity:1;transform:scale(1.5)} }
+    .card { width:min(100%,650px); position:relative; text-align:center; padding:clamp(30px,7vw,64px) clamp(22px,6vw,58px); border:1px solid #f5d69a55; border-radius:28px; background:linear-gradient(145deg,#281d31eF,#17121feF); box-shadow:0 24px 90px #0008, inset 0 1px #ffffff12; }
+    .eyebrow { color:var(--gold); letter-spacing:.28em; text-transform:uppercase; font:600 11px/1.5 Arial,sans-serif; }
+    h1 { margin:18px 0 8px; font-size:clamp(42px,10vw,76px); line-height:1.02; font-weight:normal; }
+    h1 span { display:block; color:var(--rose); font-style:italic; }
+    .year { color:var(--gold); font:500 clamp(18px,4vw,25px) Arial,sans-serif; letter-spacing:.35em; margin:20px 0 28px; }
+    .divider { width:86px; height:1px; margin:0 auto 28px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .message { max-width:460px; margin:auto; color:#f2e7e1; font-size:clamp(16px,3.8vw,19px); line-height:1.8; }
+    .message p { margin:0 0 15px; }
+    .signature { margin-top:27px; color:var(--rose); font-size:22px; font-style:italic; }
+    button { margin-top:30px; border:1px solid #f5d69a88; border-radius:999px; padding:13px 22px; color:#211725; background:linear-gradient(135deg,#f8dfae,#e9ad83); font:600 13px Arial,sans-serif; letter-spacing:.04em; cursor:pointer; transition:transform .2s,filter .2s; }
+    button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .hidden-note { display:none; margin:22px auto 0; color:#f6d9df; font-style:italic; line-height:1.7; animation:fade .7s ease both; }
+    .hidden-note.show { display:block; }
+    @keyframes fade { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+    .footer { margin-top:30px; color:#b8a8b8; font:10px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+    .heart { color:var(--rose); }
+    .next { display:inline-block; margin-top:18px; color:var(--gold); font:600 13px Arial,sans-serif; text-underline-offset:4px; }
+    .photo { display:block; width:100%; height:auto; border-radius:18px; margin:24px 0; }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i></div>
+  <main class="card">
+    <div class="eyebrow">A little note for you</div>
+    <h1>Happy New Year<span>Katha!</span></h1>
+    <div class="year">2027</div>
+    <div class="divider"></div>
+    <section class="message">
+      <p>May this year bring you endless happiness, peace, success, and everything your heart wishes for.</p>
+      <p>No matter what this year holds, I’ll always wish the best for you.</p>
+      <p>Take care, keep smiling, and have a beautiful year ahead.</p>
+    </section>
+    <div class="signature">Lots of love <span class="heart">♥</span></div>
+    <button type="button" id="wishButton" aria-expanded="false">A little extra wish ✨</button>
+    <p class="hidden-note" id="extraWish">I hope 2027 is gentle with you and gives you a thousand reasons to smile.</p>
+    <div><a class="next" href="page2.html">Ekta chobi ache ✨ →</a></div>
+    <div class="footer">Made with care · Prothom</div>
+  </main>
+  <script>
+    const button = document.getElementById('wishButton');
+    const note = document.getElementById('extraWish');
+    button.addEventListener('click', () => {
+      const open = note.classList.toggle('show');
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Close note' : 'A little extra wish ✨';
+    });
+  </script>
+</body>
+</html>
